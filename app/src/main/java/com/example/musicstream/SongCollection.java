@@ -31,4 +31,21 @@ public class SongCollection {
         }
         return -1;
     }
+    //return song = 0 for loop
+    public int getNextSong(int currentSongIndex) {
+        if (currentSongIndex >= songs.length-1) {
+            return currentSongIndex;
+        }
+        else {
+            return currentSongIndex +1;
+        }
+    }
+    public int getPrevSong(int currentSongIndex) {
+        if(currentSongIndex <= 0 ) {
+            return currentSongIndex;
+        }
+        else {
+            return currentSongIndex-1;
+        }
+    }
 }

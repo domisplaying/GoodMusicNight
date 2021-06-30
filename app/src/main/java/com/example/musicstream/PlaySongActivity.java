@@ -82,4 +82,23 @@ public class PlaySongActivity extends AppCompatActivity {
             }
         });
     }
+    public void playNext(View view) {
+        currentIndex = songCollection.getNextSong(currentIndex);
+        Toast.makeText(this, "After clicking playNext.\nthe current index of this song\n" +
+                "in the SongCollection array is now :" + currentIndex, Toast.LENGTH_LONG).show();
+        Log.d("temasek", "After playNext. the index is now :" + currentIndex);
+        playSong(fileLink);
+    }
+    public void playPrevious(View view) {
+        currentIndex = songCollection.getNextSong(currentIndex);
+        Toast.makeText(this, "After clicking playPrevious.\nthe current index of this song\n" +
+                "in the SongCollection array is now :" + currentIndex, Toast.LENGTH_LONG).show();
+        Log.d("temasek", "After playPrevious. the index is now :" + currentIndex);
+        playSong(fileLink);
+    }
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        player.release();
+    }
 }

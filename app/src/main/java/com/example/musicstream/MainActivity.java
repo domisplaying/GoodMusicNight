@@ -18,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
     public void sendDataToActivity(int index)
     {
         Intent intent = new Intent(this,PlaySongActivity.class);
-        intent.putExtra("index", index);
+        intent.putExtra("index", index); //a bag
         startActivity(intent);
 
     }
@@ -30,3 +30,8 @@ public class MainActivity extends AppCompatActivity {
         sendDataToActivity(currentArrayIndex);
     }
 }
+
+//if everything does not reload again, go to tools > avd manager > wipe data > try again
+// assignment = feature by feature (repeat, shuffle)
+// 1 feature per a version
+// final version with all features
