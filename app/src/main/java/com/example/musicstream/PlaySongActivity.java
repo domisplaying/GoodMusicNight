@@ -63,6 +63,7 @@ public class PlaySongActivity extends AppCompatActivity {
             e.printStackTrace();
         }
     }
+    //control or adjust the play/pause button
     public void playOrPauseMusic(View view) {
         if (player.isPlaying()) { //if player is playing
             player.pause();
@@ -72,6 +73,8 @@ public class PlaySongActivity extends AppCompatActivity {
             btnPlayPause.setText("PAUSE");
         }
     }
+    //makes the song stop playing and changes the pause button to a play button
+    //makes the song start playing and changes the play button to a pause button
     private void gracefullyStopsWhenMusicEnds() {
         player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
             @Override
@@ -82,18 +85,24 @@ public class PlaySongActivity extends AppCompatActivity {
             }
         });
     }
+    //plays the next song
     public void playNext(View view) {
         currentIndex = songCollection.getNextSong(currentIndex);
         Toast.makeText(this, "After clicking playNext.\nthe current index of this song\n" +
                 "in the SongCollection array is now :" + currentIndex, Toast.LENGTH_LONG).show();
         Log.d("temasek", "After playNext. the index is now :" + currentIndex);
+        //an error was here
+        displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
     }
+    //plays the previous song
     public void playPrevious(View view) {
-        currentIndex = songCollection.getNextSong(currentIndex);
+        currentIndex = songCollection.getPrevSong(currentIndex);
         Toast.makeText(this, "After clicking playPrevious.\nthe current index of this song\n" +
                 "in the SongCollection array is now :" + currentIndex, Toast.LENGTH_LONG).show();
         Log.d("temasek", "After playPrevious. the index is now :" + currentIndex);
+        //an error was here
+        displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
     }
     @Override
