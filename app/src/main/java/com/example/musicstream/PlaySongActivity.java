@@ -24,6 +24,11 @@ public class PlaySongActivity extends AppCompatActivity {
     private Button btnPlayPause = null;
     private SongCollection songCollection = new SongCollection();
 
+    //line below was added
+    Button repeatBtn;
+    Boolean repeatFlag = false;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,7 +39,11 @@ public class PlaySongActivity extends AppCompatActivity {
         Log.d("temasek", "Retrieve position is: " + currentIndex);
         displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
+
+        //line below was added
+        repeatBtn = findViewById(R.id.repeatBtn);
     }
+
     public void displaySongBasedOnIndex(int selectedIndex)
     {
         Song song = songCollection.getCurrentSong(currentIndex);
@@ -81,7 +90,15 @@ public class PlaySongActivity extends AppCompatActivity {
             public void onCompletion(MediaPlayer mp) {
                 Toast.makeText(getBaseContext(), "The song had ended and the onCompleteListener is activated\n"
                 + "The button text is changed to 'play'", Toast.LENGTH_LONG).show();
-                btnPlayPause.setText("PLAY");
+                //line below was added
+                if (repeatFlag)
+                {
+                    playOrPauseMusic(null);
+                }
+                else {
+                    btnPlayPause.setText("PLAY");
+
+                }
             }
         });
     }
@@ -109,5 +126,15 @@ public class PlaySongActivity extends AppCompatActivity {
     public void onBackPressed() {
         super.onBackPressed();
         player.release();
+    }
+    //all lines below was added
+    public void repeatSong(View view) {
+        if (repeatFlag) {
+            repeatBtn.setBackgroundResource(R.drawable.repeat_sign_transparent_2);
+        }
+        else {
+            repeatBtn.setBackgroundResource(R.drawable.repeat_sign);
+        }
+        repeatFlag = !repeatFlag;
     }
 }
