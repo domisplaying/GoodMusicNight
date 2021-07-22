@@ -24,7 +24,6 @@ public class PlaySongActivity extends AppCompatActivity {
     private Button btnPlayPause = null;
     private SongCollection songCollection = new SongCollection();
 
-    //line below was added
     Button repeatBtn;
     Boolean repeatFlag = false;
 
@@ -40,7 +39,6 @@ public class PlaySongActivity extends AppCompatActivity {
         displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
 
-        //line below was added
         repeatBtn = findViewById(R.id.repeatBtn);
     }
 
@@ -127,7 +125,6 @@ public class PlaySongActivity extends AppCompatActivity {
         super.onBackPressed();
         player.release();
     }
-    //all lines below was added
     public void repeatSong(View view) {
         if (repeatFlag) {
             repeatBtn.setBackgroundResource(R.drawable.repeat_sign_transparent_2);
@@ -138,4 +135,3 @@ public class PlaySongActivity extends AppCompatActivity {
         repeatFlag = !repeatFlag;
     }
 }
-//testing

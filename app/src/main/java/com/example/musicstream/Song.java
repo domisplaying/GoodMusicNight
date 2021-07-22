@@ -19,7 +19,7 @@ public class Song {
         this.drawable = drawable;
     }
 
-    //seter method
+    //setter method
     public void setId(String id) {this.id = id;}
     public void setTitle(String title) {this.title = title;}
     public void setArtist(String artist) {this.artist = artist;}

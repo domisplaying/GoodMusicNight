@@ -2,7 +2,7 @@ package com.example.musicstream;
 
 public class SongCollection {
 
-    private Song songs[] = new Song[2];
+    private Song songs[] = new Song[4];
 
     public SongCollection() {
         //variables start with lowercase
@@ -12,9 +12,17 @@ public class SongCollection {
         Song wonderWall = new Song("S1002", "WonderWall", "Oasis",
                 "https://p.scdn.co/mp3-preview/51fe5f9383a662f8b50caf8a0dfe1d577a43e93f?cid=2afe87a64b0042dabf51f37318616965",
                 4.32, R.drawable.wonder_wall);
+        Song oneLastTime = new Song("S1003", "OneLastTime", "Summer Salt",
+                "https://p.scdn.co/mp3-preview/4b3040464019a643c078b5bb26f1878acfef2f82?cid=2afe87a64b0042dabf51f37318616965",
+                3.63, R.drawable.one_last_time);
+        Song 君の知らない物語 = new Song("S1004", "君の知らない物語", "Supercell",
+                "https://p.scdn.co/mp3-preview/dea73d4773b1ce434a7a81b9492829009fc9f0af?cid=2afe87a64b0042dabf51f37318616965,",
+                5.66, R.drawable.b_picture);
         //insert variables to array
         songs[0] = billieJean;
         songs[1] = wonderWall;
+        songs[2] = oneLastTime;
+        songs[3] = 君の知らない物語;
     }
 
     public Song getCurrentSong(int currentSongId) {
