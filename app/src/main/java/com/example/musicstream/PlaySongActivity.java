@@ -12,6 +12,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class PlaySongActivity extends AppCompatActivity {
     private String title = "";
@@ -23,9 +27,15 @@ public class PlaySongActivity extends AppCompatActivity {
     private MediaPlayer player = new MediaPlayer();
     private Button btnPlayPause = null;
     private SongCollection songCollection = new SongCollection();
+    private SongCollection originalSongCollection = new SongCollection();
+
+    List<Song> shuffleList = Arrays.asList(songCollection.songs);
+
 
     Button repeatBtn;
+    Button shuffleBtn;
     Boolean repeatFlag = false;
+    Boolean shuffleFlag = false;
 
 
     @Override
@@ -40,6 +50,7 @@ public class PlaySongActivity extends AppCompatActivity {
         playSong(fileLink);
 
         repeatBtn = findViewById(R.id.repeatBtn);
+        shuffleBtn = findViewById(R.id.shuffleBtn);
     }
 
     public void displaySongBasedOnIndex(int selectedIndex)
@@ -95,6 +106,9 @@ public class PlaySongActivity extends AppCompatActivity {
                 }
                 else {
                     btnPlayPause.setText("PLAY");
+                    // two lines below could be an error beware lol
+                    displaySongBasedOnIndex(currentIndex);
+                    playSong(fileLink);
 
                 }
             }
@@ -133,5 +147,17 @@ public class PlaySongActivity extends AppCompatActivity {
             repeatBtn.setBackgroundResource(R.drawable.repeat_sign);
         }
         repeatFlag = !repeatFlag;
+    }
+    public void shuffleSong(View view) {
+        if (shuffleFlag) {
+            shuffleBtn.setBackgroundResource(R.drawable.shuffle_sign_transparent_2);
+            songCollection = new SongCollection();
+        }
+        else {
+            shuffleBtn.setBackgroundResource(R.drawable.shuffle_sign);
+            Collections.shuffle(shuffleList);
+            shuffleList.toArray(songCollection.songs);
+        }
+        shuffleFlag = !shuffleFlag;
     }
 }

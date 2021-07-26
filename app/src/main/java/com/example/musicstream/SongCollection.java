@@ -2,7 +2,7 @@ package com.example.musicstream;
 
 public class SongCollection {
 
-    private Song songs[] = new Song[4];
+    public Song songs[] = new Song[4];
 
     public SongCollection() {
         //variables start with lowercase
