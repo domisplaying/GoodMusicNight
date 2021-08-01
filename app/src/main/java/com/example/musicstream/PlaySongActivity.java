@@ -2,6 +2,8 @@ package com.example.musicstream;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
@@ -35,6 +37,9 @@ public class PlaySongActivity extends AppCompatActivity {
 
     SeekBar seekbar;
     Handler handler = new Handler();
+    SeekBar volumeBar;
+    AudioManager audioManager;
+
 
     Button repeatBtn;
     Button shuffleBtn;
@@ -53,6 +58,11 @@ public class PlaySongActivity extends AppCompatActivity {
         displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
 
+        //line below was added for volume
+        volumeBar = findViewById(R.id.volumeBar);
+        audioManager = (AudioManager) getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
+        volumeBar.setMax(audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
+        volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
         seekbar = findViewById(R.id.seekBar);
         seekbar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -208,6 +218,18 @@ public class PlaySongActivity extends AppCompatActivity {
                 shuffleList.toArray(songCollection.songs);
             }
             shuffleFlag = !shuffleFlag;
+        }
+        public void buttonUp(View view) {
+            audioManager.adjustVolume(AudioManager.ADJUST_RAISE, AudioManager.FLAG_PLAY_SOUND);
+            volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
+            Toast.makeText(this, "testing lol", Toast.LENGTH_SHORT).show();
+
+        }
+        public void buttonDown(View view) {
+            audioManager.adjustVolume(AudioManager.ADJUST_LOWER, AudioManager.FLAG_PLAY_SOUND);
+            volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
+            Toast.makeText(this, "testing lol down", Toast.LENGTH_SHORT).show();
+
         }
 
 }
