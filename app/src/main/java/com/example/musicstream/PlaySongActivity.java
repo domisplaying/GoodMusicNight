@@ -10,7 +10,6 @@ import android.os.CountDownTimer;
 import android.os.Handler;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -205,7 +204,7 @@ public class PlaySongActivity extends AppCompatActivity {
                         playOrPauseMusic(null);
                     } else {
                         btnPlayPause.setBackgroundResource(R.drawable.play);
-                        // two lines below could be an error beware lol
+                        currentIndex = songCollection.getNextSong(currentIndex);
                         displaySongBasedOnIndex(currentIndex);
                         playSong(fileLink);
 

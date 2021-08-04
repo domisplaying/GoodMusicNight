@@ -9,7 +9,7 @@
 
     <Button
         android:id="@+id/button_reset"
-        android:layout_width="79dp"
+        android:layout_width="85dp"
         android:layout_height="43dp"
         android:layout_marginBottom="21dp"
         android:text="Reset"
