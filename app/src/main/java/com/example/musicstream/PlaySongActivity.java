@@ -6,6 +6,7 @@ import android.content.Context;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class PlaySongActivity extends AppCompatActivity {
     private String title = "";
@@ -39,7 +41,7 @@ public class PlaySongActivity extends AppCompatActivity {
     Handler handler = new Handler();
     SeekBar volumeBar;
     AudioManager audioManager;
-
+    Handler handle = new Handler();
 
     Button repeatBtn;
     Button shuffleBtn;
@@ -54,7 +56,6 @@ public class PlaySongActivity extends AppCompatActivity {
         btnPlayPause = findViewById(R.id.btnPlayPause);
         Bundle songData = this.getIntent().getExtras();
         currentIndex = songData.getInt("index");
-        Log.d("temasek", "Retrieve position is: " + currentIndex);
         displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
 
@@ -63,6 +64,26 @@ public class PlaySongActivity extends AppCompatActivity {
         audioManager = (AudioManager) getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
         volumeBar.setMax(audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
         volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
+        int volumeMax = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+        int currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+        volumeBar.setMax(volumeMax);
+        volumeBar.setProgress(currentVolume);
+        volumeBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, progress, 0);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
         seekbar = findViewById(R.id.seekBar);
         seekbar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -124,7 +145,7 @@ public class PlaySongActivity extends AppCompatActivity {
                 player.prepare();
                 player.start();
                 gracefullyStopsWhenMusicEnds();
-                btnPlayPause.setText("Pause");
+                btnPlayPause.setBackgroundResource(R.drawable.pause);
                 setTitle(title);
             } catch (IOException e) {
                 e.printStackTrace();
@@ -135,11 +156,11 @@ public class PlaySongActivity extends AppCompatActivity {
         public void playOrPauseMusic(View view) {
             if (player.isPlaying()) { //if player is playing
                 player.pause();
-                btnPlayPause.setTag("PLAY");
+                btnPlayPause.setBackgroundResource(R.drawable.play);
                 handler.removeCallbacks(p_bar);
             } else {
                 player.start();
-                btnPlayPause.setText("PAUSE");
+                btnPlayPause.setBackgroundResource(R.drawable.pause);
                 handler.postDelayed(p_bar, 1000);
             }
         }
@@ -150,13 +171,11 @@ public class PlaySongActivity extends AppCompatActivity {
             player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
                 public void onCompletion(MediaPlayer mp) {
-                    Toast.makeText(getBaseContext(), "The song had ended and the onCompleteListener is activated\n"
-                            + "The button text is changed to 'play'", Toast.LENGTH_LONG).show();
                     //line below was added
                     if (repeatFlag) {
                         playOrPauseMusic(null);
                     } else {
-                        btnPlayPause.setText("PLAY");
+                        btnPlayPause.setBackgroundResource(R.drawable.play);
                         // two lines below could be an error beware lol
                         displaySongBasedOnIndex(currentIndex);
                         playSong(fileLink);
@@ -169,9 +188,6 @@ public class PlaySongActivity extends AppCompatActivity {
         //plays the next song
         public void playNext(View view) {
             currentIndex = songCollection.getNextSong(currentIndex);
-            Toast.makeText(this, "After clicking playNext.\nthe current index of this song\n" +
-                    "in the SongCollection array is now :" + currentIndex, Toast.LENGTH_LONG).show();
-            Log.d("temasek", "After playNext. the index is now :" + currentIndex);
             //an error was here
             displaySongBasedOnIndex(currentIndex);
             playSong(fileLink);
@@ -180,9 +196,6 @@ public class PlaySongActivity extends AppCompatActivity {
         //plays the previous song
         public void playPrevious(View view) {
             currentIndex = songCollection.getPrevSong(currentIndex);
-            Toast.makeText(this, "After clicking playPrevious.\nthe current index of this song\n" +
-                    "in the SongCollection array is now :" + currentIndex, Toast.LENGTH_LONG).show();
-            Log.d("temasek", "After playPrevious. the index is now :" + currentIndex);
             //an error was here
             displaySongBasedOnIndex(currentIndex);
             playSong(fileLink);
@@ -222,14 +235,9 @@ public class PlaySongActivity extends AppCompatActivity {
         public void buttonUp(View view) {
             audioManager.adjustVolume(AudioManager.ADJUST_RAISE, AudioManager.FLAG_PLAY_SOUND);
             volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
-            Toast.makeText(this, "testing lol", Toast.LENGTH_SHORT).show();
-
         }
         public void buttonDown(View view) {
             audioManager.adjustVolume(AudioManager.ADJUST_LOWER, AudioManager.FLAG_PLAY_SOUND);
             volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
-            Toast.makeText(this, "testing lol down", Toast.LENGTH_SHORT).show();
-
         }
-
 }

@@ -10,9 +10,8 @@
         android:id="@+id/imgCoverArt"
         android:layout_width="350dp"
         android:layout_height="350dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginLeft="28dp"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/billie_jean" />
@@ -23,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="36dp"
         android:layout_marginLeft="36dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="32dp"
         android:text="Billie Jean"
         android:textSize="24sp"
         app:layout_constraintStart_toStartOf="parent"
@@ -43,104 +42,127 @@
 
     <Button
         android:id="@+id/btnPrevious"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="80dp"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:layout_marginBottom="52dp"
+        android:background="@drawable/play_previous"
         android:onClick="playPrevious"
-        android:text="PREV"
+        app:backgroundTint="#000000"
+        app:backgroundTintMode="screen"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btnPlayPause"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toEndOf="@+id/shuffleBtn" />
 
     <Button
         android:id="@+id/btnPlayPause"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:layout_marginBottom="52dp"
+        android:background="@drawable/pause"
         android:onClick="playOrPauseMusic"
-        android:text="PLAY"
+        app:backgroundTint="#FDFFFFFF"
+        app:backgroundTintMode="multiply"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btnNext"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/btnPrevious"
-        app:layout_constraintTop_toTopOf="@+id/btnPrevious"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/btnPrevious" />
 
     <Button
         android:id="@+id/btnNext"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:layout_marginBottom="52dp"
+        android:background="@drawable/next"
         android:onClick="playNext"
-        android:text="NEXT"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/btnPlayPause"
-        app:layout_constraintTop_toTopOf="@+id/btnPlayPause" />
+        app:backgroundTint="#000000"
+        app:backgroundTintMode="screen"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/repeatBtn"
+        app:layout_constraintStart_toEndOf="@+id/btnPlayPause" />
 
     <Button
         android:id="@+id/repeatBtn"
-        android:layout_width="50dp"
-        android:layout_height="40dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginRight="4dp"
-        android:layout_marginBottom="8dp"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="52dp"
         android:background="@drawable/repeat_sign_transparent_2"
         android:onClick="repeatSong"
+        app:backgroundTint="#000000"
         app:backgroundTintMode="screen"
-        app:layout_constraintBottom_toTopOf="@+id/btnNext"
-        app:layout_constraintEnd_toEndOf="@+id/btnNext" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btnNext" />
 
     <Button
         android:id="@+id/shuffleBtn"
-        android:layout_width="50dp"
-        android:layout_height="40dp"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginBottom="52dp"
         android:background="@drawable/shuffle_sign_transparent_2"
         android:onClick="shuffleSong"
+        app:backgroundTint="#000000"
         app:backgroundTintMode="screen"
-        app:layout_constraintStart_toStartOf="@+id/btnPrevious"
-        app:layout_constraintTop_toTopOf="@+id/repeatBtn" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnPrevious"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <SeekBar
         android:id="@+id/seekBar"
         android:layout_width="254dp"
         android:layout_height="21dp"
-        android:layout_marginTop="132dp"
+        android:layout_marginBottom="23dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnPlayPause"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imgCoverArt" />
+        app:layout_constraintHorizontal_bias="0.515"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <SeekBar
         android:id="@+id/volumeBar"
-        android:layout_width="100dp"
-        android:layout_height="50dp"
-        android:layout_marginTop="39dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
+        android:layout_width="110dp"
+        android:layout_height="92dp"
+        android:layout_marginTop="36dp"
         android:rotation="-90"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imgCoverArt" />
+        app:layout_constraintTop_toBottomOf="@+id/imgCoverArt"
+        app:tickMarkTint="@color/black"
+        app:tickMarkTintMode="src_atop" />
 
     <Button
         android:id="@+id/buttonUp"
-        android:layout_width="60dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="27dp"
-        android:layout_marginEnd="136dp"
-        android:layout_marginRight="136dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="52dp"
+        android:layout_marginEnd="76dp"
+        android:layout_marginRight="76dp"
+        android:background="@drawable/up_arrow"
         android:onClick="buttonUp"
-        android:text="@string/up"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:backgroundTintMode="multiply"
+        app:layout_constraintEnd_toEndOf="@+id/volumeBar"
         app:layout_constraintTop_toBottomOf="@+id/imgCoverArt" />
 
     <Button
         android:id="@+id/buttonDown"
-        android:layout_width="60dp"
-        android:layout_height="40dp"
-        android:layout_marginTop="10dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="76dp"
+        android:layout_marginRight="76dp"
+        android:background="@drawable/down_arrow"
         android:onClick="buttonDown"
-        android:text="@string/down"
-        app:layout_constraintStart_toStartOf="@+id/buttonUp"
+        app:backgroundTint="@color/white"
+        app:backgroundTintMode="multiply"
+        app:layout_constraintEnd_toEndOf="@+id/volumeBar"
         app:layout_constraintTop_toBottomOf="@+id/buttonUp" />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginRight="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgCoverArt"
+        app:srcCompat="@drawable/volume" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
