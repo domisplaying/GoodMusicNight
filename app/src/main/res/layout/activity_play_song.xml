@@ -2,14 +2,26 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/button_se"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".PlaySongActivity">
 
+    <Button
+        android:id="@+id/button_reset"
+        android:layout_width="79dp"
+        android:layout_height="43dp"
+        android:layout_marginBottom="21dp"
+        android:text="Reset"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@+id/seekBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/button_start_pause" />
+
     <ImageView
         android:id="@+id/imgCoverArt"
-        android:layout_width="350dp"
-        android:layout_height="350dp"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
         android:layout_marginTop="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -44,7 +56,7 @@
         android:id="@+id/btnPrevious"
         android:layout_width="65dp"
         android:layout_height="65dp"
-        android:layout_marginBottom="52dp"
+        android:layout_marginBottom="40dp"
         android:background="@drawable/play_previous"
         android:onClick="playPrevious"
         app:backgroundTint="#000000"
@@ -57,7 +69,7 @@
         android:id="@+id/btnPlayPause"
         android:layout_width="65dp"
         android:layout_height="65dp"
-        android:layout_marginBottom="52dp"
+        android:layout_marginBottom="40dp"
         android:background="@drawable/pause"
         android:onClick="playOrPauseMusic"
         app:backgroundTint="#FDFFFFFF"
@@ -71,7 +83,7 @@
         android:id="@+id/btnNext"
         android:layout_width="65dp"
         android:layout_height="65dp"
-        android:layout_marginBottom="52dp"
+        android:layout_marginBottom="40dp"
         android:background="@drawable/next"
         android:onClick="playNext"
         app:backgroundTint="#000000"
@@ -84,7 +96,7 @@
         android:id="@+id/repeatBtn"
         android:layout_width="60dp"
         android:layout_height="60dp"
-        android:layout_marginBottom="52dp"
+        android:layout_marginBottom="44dp"
         android:background="@drawable/repeat_sign_transparent_2"
         android:onClick="repeatSong"
         app:backgroundTint="#000000"
@@ -97,7 +109,7 @@
         android:id="@+id/shuffleBtn"
         android:layout_width="60dp"
         android:layout_height="60dp"
-        android:layout_marginBottom="52dp"
+        android:layout_marginBottom="44dp"
         android:background="@drawable/shuffle_sign_transparent_2"
         android:onClick="shuffleSong"
         app:backgroundTint="#000000"
@@ -164,5 +176,27 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imgCoverArt"
         app:srcCompat="@drawable/volume" />
+
+    <TextView
+        android:id="@+id/text_view_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="64dp"
+        android:text="00:00"
+        android:textSize="36sp"
+        app:layout_constraintBottom_toTopOf="@+id/seekBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/button_start_pause"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Start"
+        app:layout_constraintBottom_toTopOf="@+id/seekBar"
+        app:layout_constraintEnd_toStartOf="@+id/button_reset"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

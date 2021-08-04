@@ -8,16 +8,14 @@ import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -48,6 +46,15 @@ public class PlaySongActivity extends AppCompatActivity {
     Boolean repeatFlag = false;
     Boolean shuffleFlag = false;
 
+    private static long StartTimeInMillis = 60000;
+    private TextView mTextViewCountDown;
+    private Button mButtonStartPause;
+    private Button mButtonReset;
+    private CountDownTimer mCountDownTimer;
+    private boolean mTimerRunning;
+    private long mTimeLeftInMillis = StartTimeInMillis;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +65,7 @@ public class PlaySongActivity extends AppCompatActivity {
         currentIndex = songData.getInt("index");
         displaySongBasedOnIndex(currentIndex);
         playSong(fileLink);
+
 
         //line below was added for volume
         volumeBar = findViewById(R.id.volumeBar);
@@ -106,7 +114,30 @@ public class PlaySongActivity extends AppCompatActivity {
 
         repeatBtn = findViewById(R.id.repeatBtn);
         shuffleBtn = findViewById(R.id.shuffleBtn);
+
+        mTextViewCountDown = findViewById(R.id.text_view_countdown);
+        mButtonStartPause = findViewById(R.id.button_start_pause);
+        mButtonReset = findViewById(R.id.button_reset);
+
+        mButtonStartPause.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mTimerRunning) {
+                    pauseTimer();
+                } else {
+                    startTimer();
+                }
+            }
+        });
+        mButtonReset.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetTimer();
+            }
+        });
+        updateCountDownText();
     }
+
 
     //line below was added for seekbar
     Runnable p_bar = new Runnable() {
@@ -154,7 +185,7 @@ public class PlaySongActivity extends AppCompatActivity {
 
         //control or adjust the play/pause button
         public void playOrPauseMusic(View view) {
-            if (player.isPlaying()) { //if player is playing
+            if (player.isPlaying()) {
                 player.pause();
                 btnPlayPause.setBackgroundResource(R.drawable.play);
                 handler.removeCallbacks(p_bar);
@@ -165,8 +196,6 @@ public class PlaySongActivity extends AppCompatActivity {
             }
         }
 
-        //makes the song stop playing and changes the pause button to a play button
-        //makes the song start playing and changes the play button to a pause button
         private void gracefullyStopsWhenMusicEnds() {
             player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
@@ -240,4 +269,54 @@ public class PlaySongActivity extends AppCompatActivity {
             audioManager.adjustVolume(AudioManager.ADJUST_LOWER, AudioManager.FLAG_PLAY_SOUND);
             volumeBar.setProgress(audioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
         }
+
+    private void setTime(long milliseconds) {
+            StartTimeInMillis = milliseconds;
+            resetTimer();
+    }
+    private void startTimer() {
+        mCountDownTimer = new CountDownTimer(mTimeLeftInMillis, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                mTimeLeftInMillis = millisUntilFinished;
+                updateCountDownText();
+            }
+            @Override
+            public void onFinish() {
+                mTimerRunning = false;
+                mButtonStartPause.setText("Start");
+                mButtonStartPause.setVisibility(View.INVISIBLE);
+                mButtonReset.setVisibility(View.VISIBLE);
+                if (player.isPlaying()) {
+                    player.pause();
+                    btnPlayPause.setBackgroundResource(R.drawable.play);
+                    handler.removeCallbacks(p_bar);
+                } else {
+                    playOrPauseMusic(null);
+                    handler.postDelayed(p_bar, 1000);
+                }
+            }
+        }.start();
+        mTimerRunning = true;
+        mButtonStartPause.setText("pause");
+        mButtonReset.setVisibility(View.INVISIBLE);
+    }
+    private void pauseTimer() {
+        mCountDownTimer.cancel();
+        mTimerRunning = false;
+        mButtonStartPause.setText("Start");
+        mButtonReset.setVisibility(View.VISIBLE);
+    }
+    private void resetTimer() {
+        mTimeLeftInMillis = StartTimeInMillis;
+        updateCountDownText();
+        mButtonReset.setVisibility(View.INVISIBLE);
+        mButtonStartPause.setVisibility(View.VISIBLE);
+    }
+    private void updateCountDownText() {
+        int minutes = (int) (mTimeLeftInMillis / 1000) / 60;
+        int seconds = (int) (mTimeLeftInMillis / 1000) % 60;
+        String timeLeftFormatted = String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds);
+        mTextViewCountDown.setText(timeLeftFormatted);
+    }
 }
