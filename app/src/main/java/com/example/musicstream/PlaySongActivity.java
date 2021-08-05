@@ -24,7 +24,7 @@ public class PlaySongActivity extends AppCompatActivity {
     private String title = "";
     private String artiste = "";
     private String fileLink = "";
-    private int drawable;
+    public int drawable;
     private int currentIndex = -1;
 
     private MediaPlayer player = new MediaPlayer();
@@ -161,6 +161,7 @@ public class PlaySongActivity extends AppCompatActivity {
             txtTitle.setText(title);
             TextView txtArtiste = findViewById(R.id.txtArtist);
             txtArtiste.setText(artiste);
+            //these two lines get the image art
             ImageView iCoverArt = findViewById(R.id.imgCoverArt);
             iCoverArt.setImageResource(drawable);
         }

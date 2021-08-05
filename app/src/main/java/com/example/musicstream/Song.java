@@ -7,7 +7,7 @@ public class Song {
     private String artist;
     private String fileLink;
     private double songLength;
-    private int drawable;
+    public int drawable;
 
     public Song(String id, String title, String artist, String fileLink, double songLength, int drawable) {
         //below are attributes (this.)
@@ -34,5 +34,6 @@ public class Song {
     public String getFileLink() {return fileLink;}
     public double getSongLength() {return songLength;}
     public int getDrawable() {return drawable;}
+
 
 }

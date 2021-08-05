@@ -7,8 +7,11 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
     SongCollection songCollection = new SongCollection();
+    static ArrayList<Song> favList = new ArrayList<Song>();
 
     @Override
     //code below creates the UI of activity_main.xml
@@ -31,6 +34,19 @@ public class MainActivity extends AppCompatActivity {
 
         int currentArrayIndex = songCollection.SearchSongById(resourceId);
         sendDataToActivity(currentArrayIndex);
+    }
+
+
+    public void addToFavourite(View view) {
+        String songID = view.getContentDescription().toString();
+        //line below is error
+        Song song = songCollection.SearchById(songID);
+        favList.add(song);
+    }
+
+    public void goToFavouriteActivity(View view) {
+        Intent intent = new Intent(this, FavouriteActivity.class);
+        startActivity(intent);
     }
 }
 

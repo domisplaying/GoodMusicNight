@@ -39,6 +39,15 @@ public class SongCollection {
         }
         return -1;
     }
+    public Song SearchById(String Id){
+        for (int song = 0; song < songs.length; song++) {
+            Song tempSong = songs[song];
+            if (tempSong.getId().equals(Id)){return tempSong; }
+
+        }
+        return null;
+    }
+
     //return song = 0 for loop
     public int getNextSong(int currentSongIndex) {
         if (currentSongIndex >= songs.length-1) {
