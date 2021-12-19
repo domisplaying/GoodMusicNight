@@ -36,11 +36,12 @@ public class PlaySongActivity extends AppCompatActivity {
 
     List<Song> shuffleList = Arrays.asList(songCollection.songs);
 
+    //declaring variables
     SeekBar seekbar;
     Handler handler = new Handler();
     SeekBar volumeBar;
     AudioManager audioManager;
-    Handler handle = new Handler();
+
 
     Button repeatBtn;
     Button shuffleBtn;
