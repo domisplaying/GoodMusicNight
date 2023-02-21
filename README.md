@@ -2,7 +2,7 @@
 
 A music player made to assist users when playing music while they sleep
 
-## Motivation
+## Context
 
 I had just started programming and this is my first ever project that I have ever made.
 This project is for my COMT (Computational Thinking) school subject which is about basic programming concepts and Java
